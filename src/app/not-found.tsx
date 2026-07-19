@@ -1,0 +1,1 @@
+import Link from "next/link"; export default function NotFound() { return <main className="container-site py-28 text-center"><p className="eyebrow">Erro 404</p><h1 className="mt-4 font-serif text-5xl font-bold text-[#071b33]">Página não encontrada</h1><Link href="/" className="mt-8 inline-block bg-[#071b33] px-6 py-3 font-bold text-white">Voltar ao início</Link></main> }

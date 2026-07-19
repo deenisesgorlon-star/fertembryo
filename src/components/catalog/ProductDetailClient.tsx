@@ -1,0 +1,21 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import type { Product } from "@/types/catalog";
+import { loadLocalCatalog } from "@/services/local-catalog";
+import { kindLabels } from "@/lib/format";
+import { VideoModal } from "@/components/ui/VideoModal";
+import { AddToQuoteButton } from "./AddToQuoteButton";
+
+export function ProductDetailClient({ slug, baseProducts }: { slug: string; baseProducts: Product[] }) {
+  const [product, setProduct] = useState<Product | null | undefined>(() => baseProducts.find((item) => item.slug === slug));
+  // eslint-disable-next-line react-hooks/set-state-in-effect
+  useEffect(() => setProduct(loadLocalCatalog(baseProducts).find((item) => item.slug === slug) ?? null), [slug, baseProducts]);
+  if (product === undefined) return <div className="container-site py-24 text-center text-slate-500">Carregando produto...</div>;
+  if (product === null) return <div className="container-site py-24 text-center"><h1 className="font-serif text-4xl font-bold text-[#071b33]">Produto não encontrado</h1><Link href="/" className="mt-6 inline-block text-[#9a702d]">Voltar ao catálogo</Link></div>;
+  const evaluations = Object.entries(product.geneticEvaluations ?? {});
+  const records = product.geneticEvaluationRecords ?? [];
+  const programs = [...new Set(records.map((item) => item.program))];
+  return <main><div className="container-site py-8 text-sm text-slate-500"><Link href="/">Home</Link> / <span>{product.name}</span></div><section className="container-site grid gap-12 pb-16 lg:grid-cols-2"><div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-slate-100"><Image src={product.image} alt={product.name} fill priority className="object-contain" sizes="(max-width: 1024px) 100vw, 50vw" /></div><div><p className="eyebrow">{kindLabels[product.kind]} · {product.category}</p><h1 className="mt-4 font-serif text-5xl font-bold text-[#071b33]">{product.name}</h1><p className="mt-3 text-lg font-semibold text-[#a27d37]">{product.breed}</p><p className="mt-7 text-lg leading-8 text-slate-600">{product.description}</p><div className="mt-8 border-y border-slate-200 py-6"><h2 className="font-bold text-[#071b33]">Pedigree</h2><p className="mt-2 whitespace-pre-line text-slate-600">{product.pedigree}</p></div><dl className="mt-6 grid grid-cols-2 gap-5">{Object.entries(product.attributes).map(([key, value]) => <div key={key}><dt className="text-xs font-bold uppercase tracking-wider text-slate-400">{key}</dt><dd className="mt-1 font-semibold text-[#071b33]">{value}</dd></div>)}</dl>{evaluations.length > 0 && <div className="mt-8"><h2 className="font-bold text-[#071b33]">Programas de avaliação</h2><div className="mt-3 flex flex-wrap gap-2">{evaluations.map(([program, result]) => <span key={program} className="rounded border border-[#c9a45c]/40 bg-[#c9a45c]/10 px-3 py-2 text-sm font-bold text-[#76551f]">{program}: {result}</span>)}</div></div>}<div className="mt-9 flex flex-wrap gap-3"><AddToQuoteButton product={product} />{product.videoUrl && <VideoModal url={product.videoUrl} />}{product.pdfUrl && <a href={product.pdfUrl} className="border border-slate-300 px-6 py-3 text-sm font-bold">Baixar PDF</a>}</div></div></section>{programs.length > 0 && <section className="container-site pb-24"><div className="border-t border-slate-200 pt-12"><p className="eyebrow">Avaliação genética</p><h2 className="mt-3 font-serif text-4xl font-bold text-[#071b33]">Resultados completos</h2><p className="mt-3 text-slate-600">Avaliações cadastradas para a raça {product.breed}.</p><div className="mt-8 space-y-7">{programs.map((program) => <div key={program} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><h3 className="bg-[#071b33] px-5 py-4 font-serif text-xl font-bold text-white">{program}</h3><div className="grid sm:grid-cols-2 lg:grid-cols-3">{records.filter((item) => item.program === program).map((item, index) => <div key={`${item.trait}-${index}`} className="border-b border-r border-slate-100 px-5 py-4"><p className="text-xs font-bold uppercase tracking-wider text-slate-400">{item.trait}</p><p className="mt-1 text-lg font-bold text-[#76551f]">{item.value}</p></div>)}</div></div>)}</div></div></section>}</main>;
+}

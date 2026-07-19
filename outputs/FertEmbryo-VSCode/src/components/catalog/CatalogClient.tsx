@@ -1,0 +1,12 @@
+"use client";
+import { useMemo, useState } from "react";
+import type { Product } from "@/types/catalog";
+import { ProductCard } from "./ProductCard";
+
+export function CatalogClient({ products }: { products: Product[] }) {
+  const [category, setCategory] = useState(""); const [breed, setBreed] = useState("");
+  const categories = [...new Set(products.map((p) => p.category))];
+  const breeds = [...new Set(products.filter((p) => !category || p.category === category).map((p) => p.breed))];
+  const visible = useMemo(() => products.filter((p) => (!category || p.category === category) && (!breed || p.breed === breed)), [products, category, breed]);
+  return <><div className="mb-10 grid gap-4 border border-slate-200 bg-slate-50 p-5 sm:grid-cols-2"><label className="text-xs font-bold uppercase tracking-widest text-slate-600">Categoria<select value={category} onChange={(e) => { setCategory(e.target.value); setBreed(""); }} className="mt-2 block w-full border border-slate-300 bg-white p-3 text-sm font-normal normal-case tracking-normal"><option value="">Todas as categorias</option>{categories.map((item) => <option key={item}>{item}</option>)}</select></label><label className="text-xs font-bold uppercase tracking-widest text-slate-600">Raça<select value={breed} onChange={(e) => setBreed(e.target.value)} className="mt-2 block w-full border border-slate-300 bg-white p-3 text-sm font-normal normal-case tracking-normal"><option value="">Todas as raças</option>{breeds.map((item) => <option key={item}>{item}</option>)}</select></label></div><p className="mb-5 text-sm text-slate-500">{visible.length} {visible.length === 1 ? "resultado" : "resultados"}</p><div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">{visible.map((product) => <ProductCard key={product.id} product={product}/>)}</div>{visible.length === 0 && <div className="py-20 text-center text-slate-500">Nenhum item encontrado para essa combinação.</div>}</>;
+}

@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+:root { --navy: #071b33; --blue: #0d3159; --gold: #c9a45c; --cream: #f7f5ef; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: #142033; background: #fff; font-family: Arial, Helvetica, sans-serif; }
+.container-site { width: min(1180px, calc(100% - 2rem)); margin-inline: auto; }
+.eyebrow { color: var(--gold); font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+.section-title { color: var(--navy); font-family: Georgia, serif; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; }
+.gold-line { width: 3rem; height: 2px; background: var(--gold); }
+button, a { transition: .2s ease; }
+
+/* Exibe os animais completos nas imagens dos cards do catálogo. */
+article.group > a.relative.block img {
+  object-fit: contain !important;
+  object-position: center;
+  background: #eef3f7;
+}
+
+/* Hero da Home: imagem contínua, integrada ao fundo e sem efeito de quadro colado. */
+section.relative.min-h-\[680px\] > img:first-of-type {
+  object-fit: cover !important;
+  object-position: center 54% !important;
+  transform: scale(1.04) !important;
+  opacity: .32 !important;
+  filter: blur(2px) saturate(.85) !important;
+}
+section.relative.min-h-\[680px\] > img:nth-of-type(2) {
+  display: block;
+  object-fit: contain !important;
+  object-position: right center !important;
+  transform: scale(.9) !important;
+  transform-origin: right center;
+  -webkit-mask-image: linear-gradient(to right, transparent 8%, rgba(0,0,0,.12) 27%, #000 52%);
+  mask-image: linear-gradient(to right, transparent 8%, rgba(0,0,0,.12) 27%, #000 52%);
+}
+.admin-input { width: 100%; border: 1px solid rgba(255,255,255,.14); border-radius: .75rem; background: rgba(3,19,38,.7); padding: .85rem 1rem; color: white; outline: none; font-weight: 400; }
+.admin-input:focus { border-color: #579bd1; box-shadow: 0 0 0 4px rgba(54,131,189,.15); }
+.admin-input option { color: #071b33; }
+
+/* Mantém os dados técnicos da página do produto alinhados em duas colunas. */
+dl.grid.grid-cols-2.gap-5 {
+  column-gap: 2.5rem;
+  row-gap: 0;
+  align-items: stretch;
+}
+dl.grid.grid-cols-2.gap-5 > div {
+  min-height: 5.5rem;
+  padding-block: .75rem;
+  border-bottom: 1px solid #e8edf3;
+}
+dl.grid.grid-cols-2.gap-5 > div > dt {
+  display: flex;
+  min-height: 2.25rem;
+  align-items: flex-start;
+  line-height: 1.25rem;
+}
+dl.grid.grid-cols-2.gap-5 > div > dd {
+  margin-top: .25rem;
+  line-height: 1.5rem;
+}
+
+@media (max-width: 560px) {
+  dl.grid.grid-cols-2.gap-5 { grid-template-columns: 1fr; }
+}
+
+@keyframes adminCardIn {
+  from { opacity: 0; transform: translateY(24px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes adminBrandIn {
+  from { opacity: 0; transform: scale(1.035); }
+  to { opacity: .25; transform: scale(1); }
+}

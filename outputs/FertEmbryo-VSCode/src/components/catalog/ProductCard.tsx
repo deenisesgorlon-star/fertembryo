@@ -1,0 +1,7 @@
+import Image from "next/image";
+import Link from "next/link";
+import { StarIcon } from "@heroicons/react/20/solid";
+import type { Product } from "@/types/catalog";
+import { kindLabels } from "@/lib/format";
+
+export function ProductCard({ product }: { product: Product }) { return <article className="group overflow-hidden border border-slate-200 bg-white shadow-sm hover:-translate-y-1 hover:shadow-xl"><Link href={`/catalogo/${product.slug}`} className="relative block aspect-[4/3] overflow-hidden bg-slate-100"><Image src={product.image} alt={`${product.name}, ${product.breed}`} fill className="object-cover transition duration-500 group-hover:scale-105" sizes="(max-width: 768px) 100vw, 33vw"/><span className="absolute left-4 top-4 bg-[#071b33] px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-white">{kindLabels[product.kind]}</span></Link><div className="p-6"><div className="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#a27d37]"><span>{product.breed}</span><span className="flex items-center gap-1 text-slate-600"><StarIcon className="size-4 text-[#c9a45c]"/>{product.rating.toFixed(1)}</span></div><h3 className="mt-3 font-serif text-2xl font-bold text-[#071b33]"><Link href={`/catalogo/${product.slug}`}>{product.name}</Link></h3><p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">{product.description}</p><Link href={`/catalogo/${product.slug}`} className="mt-5 inline-block text-xs font-bold uppercase tracking-widest text-[#0d3159]">Ver detalhes →</Link></div></article> }
