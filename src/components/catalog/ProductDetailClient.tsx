@@ -1,18 +1,13 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import type { Product } from "@/types/catalog";
-import { loadLocalCatalog } from "@/services/local-catalog";
 import { kindLabels } from "@/lib/format";
 import { VideoModal } from "@/components/ui/VideoModal";
 import { AddToQuoteButton } from "./AddToQuoteButton";
 
 export function ProductDetailClient({ slug, baseProducts }: { slug: string; baseProducts: Product[] }) {
-  const [product, setProduct] = useState<Product | null | undefined>(() => baseProducts.find((item) => item.slug === slug));
-  // eslint-disable-next-line react-hooks/set-state-in-effect
-  useEffect(() => setProduct(loadLocalCatalog(baseProducts).find((item) => item.slug === slug) ?? null), [slug, baseProducts]);
-  if (product === undefined) return <div className="container-site py-24 text-center text-slate-500">Carregando produto...</div>;
+  const product: Product | null = baseProducts.find((item) => item.slug === slug) ?? null;
   if (product === null) return <div className="container-site py-24 text-center"><h1 className="font-serif text-4xl font-bold text-[#071b33]">Produto não encontrado</h1><Link href="/" className="mt-6 inline-block text-[#9a702d]">Voltar ao catálogo</Link></div>;
   const evaluations = Object.entries(product.geneticEvaluations ?? {});
   const records = product.geneticEvaluationRecords ?? [];

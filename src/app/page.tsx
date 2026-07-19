@@ -12,3 +12,4 @@ export default async function Home() {
     <FertilizeHighlight />
   </main>;
 }
+export const dynamic = "force-dynamic";

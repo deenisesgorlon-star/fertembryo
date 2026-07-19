@@ -1,15 +1,10 @@
 "use client";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import type { Product, ProductKind } from "@/types/catalog";
 import { ProductCard } from "./ProductCard";
-import { loadLocalCatalog } from "@/services/local-catalog";
 
 export function CatalogClient({ products, kind, taxonomy }: { products: Product[]; kind: ProductKind; taxonomy?: Record<string, string[]> }) {
-  const [catalog, setCatalog] = useState(products);
-  useEffect(() => {
-    const refresh = () => setCatalog(loadLocalCatalog(products).filter((product) => product.kind === kind));
-    refresh(); window.addEventListener("fertembryo:catalog-updated", refresh); return () => window.removeEventListener("fertembryo:catalog-updated", refresh);
-  }, [products, kind]);
+  const catalog = products.filter((product) => product.kind === kind);
   const [category, setCategory] = useState(""); const [breed, setBreed] = useState("");
   const categories = taxonomy ? [...new Set([...Object.keys(taxonomy), ...catalog.map((p) => p.category)])] : [...new Set(catalog.map((p) => p.category))];
   const breeds = taxonomy
