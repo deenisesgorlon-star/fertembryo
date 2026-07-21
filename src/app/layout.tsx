@@ -12,15 +12,15 @@ export const metadata: Metadata = {
     path: "/",
     keywords: ["FertEmbryo", "genética bovina", "sêmen bovino", "embriões bovinos", "Nelore", "Brangus"],
   }),
-  title: { default: "FertEmbryo | Genética que transforma resultados", template: "%s | FertEmbryo" },
+  title: { default: "FertEmbryo | Sêmen e Embriões Bovinos", template: "%s | FertEmbryo" },
   verification: { google: "_DHP1LEj5N4E4wX4sSDJIkzvHyupt8mgAXk3d9irPuI" },
   applicationName: "FertEmbryo",
   category: "Genética bovina",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml", sizes: "any" }, { url: "/icon-512.png", type: "image/png", sizes: "512x512" }],
-    shortcut: "/favicon.svg",
-    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+    icon: [{ url: "/favicon.ico", type: "image/x-icon" }, { url: "/icon.png", type: "image/png", sizes: "512x512" }],
+    shortcut: "/favicon.ico",
+    apple: [{ url: "/apple-icon.png", type: "image/png", sizes: "180x180" }],
   },
 };
 
