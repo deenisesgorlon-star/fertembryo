@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://fertembryo.fertilizevet.com.br"),
   title: { default: "FertEmbryo | Genética que transforma resultados", template: "%s | FertEmbryo" },
   description: "Catálogo premium de sêmen, embriões e animais de genética bovina selecionada.",
+  verification: { google: "_DHP1LEj5N4E4wX4sSDJIkzvHyupt8mgAXk3d9irPuI" },
   alternates: { canonical: "/" },
   openGraph: {
     title: "FertEmbryo | Genética bovina de alta performance",
