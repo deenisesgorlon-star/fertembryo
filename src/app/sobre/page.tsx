@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Quem Somos",
+export const metadata: Metadata = createSeoMetadata({
+  title: "FertEmbryo: especialistas em genética bovina",
   description: "Conheça a FertEmbryo, plataforma que conecta pecuaristas às melhores soluções em genética bovina de corte e leite.",
-};
+  path: "/sobre",
+  keywords: ["FertEmbryo", "genética bovina", "melhoramento genético", "pecuária"],
+});
 
 const principles = [
   { title: "Seleção Técnica", text: "Portfólio formado por genética rigorosamente selecionada, priorizando desempenho, fertilidade e rentabilidade.", icon: "/images/sobre/valores/selecao-tecnica.png" },

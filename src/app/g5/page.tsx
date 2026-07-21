@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { G5Pillars } from "@/components/g5/G5Pillars";
+import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "FertEmbryo G5",
+export const metadata: Metadata = createSeoMetadata({
+  title: "FertEmbryo G5: genética Nelore para matrizes",
   description: "FertEmbryo G5: genética, reposição, tecnologia, habilidade materna e avanço de geração para grandes matrizes Nelore.",
-};
+  path: "/g5",
+  keywords: ["Nelore", "genética Nelore", "matrizes Nelore", "FertEmbryo G5", "habilidade materna"],
+});
 
 export default function G5Page() {
   return <main className="bg-[#05172d] text-white">

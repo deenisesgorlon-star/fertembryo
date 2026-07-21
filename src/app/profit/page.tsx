@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "FertEmbryo Profit5",
+export const metadata: Metadata = createSeoMetadata({
+  title: "Profit5: genética Angus para maior rentabilidade",
   description: "Profit5: embrião comercial meio-sangue Angus para resultados reproduzíveis, eficiência produtiva e maior rentabilidade.",
-};
+  path: "/profit",
+  keywords: ["Angus", "meio-sangue Angus", "embrião Angus", "genética bovina", "FertEmbryo Profit5"],
+});
 
 const pillars = [
   { number: "1", title: "Ganho de peso", text: "Animais com maior potencial de crescimento e carcaças mais pesadas.", icon: "/images/profit5/pilares/ganho-peso-icone.png", image: "/images/profit5/pilares/ganho-peso.webp" },

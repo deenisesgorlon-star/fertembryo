@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { createSeoMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Contato" };
+export const metadata: Metadata = createSeoMetadata({ title: "Contato e consultoria em genética bovina", description: "Fale com a FertEmbryo para encontrar sêmen bovino, embriões bovinos e animais adequados aos objetivos do seu rebanho.", path: "/contato", keywords: ["consultoria genética bovina", "contato FertEmbryo", "sêmen bovino", "embriões bovinos"] });
 
 function WhatsAppIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true" className="size-7 fill-current">
